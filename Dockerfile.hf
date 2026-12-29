@@ -1,0 +1,30 @@
+# Dockerfile tối ưu cho Hugging Face Spaces Free (2 vCPU, 16 GB RAM, cổng 7860).
+# Dùng PyTorch bản CPU (~200MB, nhỏ hơn 12x bản CUDA) để embed đúng 1 câu query bằng BAAI/bge-m3
+# kết hợp Hybrid Sparse BM25 RRF (không cần thẻ tín dụng cho HF Inference API, không cần GPU).
+FROM python:3.11-slim
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    EMBED_BACKEND=local \
+    AGENT_RETRIEVAL_MODE=hybrid \
+    QDRANT_URL="" \
+    HF_HOME=/app/data/hf_cache
+
+RUN pip install --no-cache-dir uv
+
+COPY pyproject.toml ./
+COPY src ./src
+RUN uv pip install --system --no-cache . && \
+    uv pip install --system --no-cache --index-url https://download.pytorch.org/whl/cpu torch && \
+    uv pip install --system --no-cache sentence-transformers
+
+# Dữ liệu phục vụ demo (DuckDB ~6MB, BM25 ~0.5MB, Qdrant Local ~150MB)
+COPY data/processed/tripbot.duckdb ./data/processed/tripbot.duckdb
+COPY data/processed/bm25_vocab.json ./data/processed/bm25_vocab.json
+COPY data/qdrant_local ./data/qdrant_local
+
+RUN mkdir -p /app/data/traces /app/data/hf_cache && chmod -R 777 /app/data
+
+EXPOSE 7860
+CMD ["uvicorn", "tripbot.api:app", "--host", "0.0.0.0", "--port", "7860"]

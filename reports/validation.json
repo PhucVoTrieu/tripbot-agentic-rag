@@ -1,0 +1,26 @@
+{
+ "checks": {
+  "docs_total": 1519,
+  "places_total": 3652,
+  "mentions_total": 6807,
+  "doc_id_trung": 0,
+  "place_id_trung": 0,
+  "doc_markdown_rong": 0,
+  "doc_url_khong_hop_le": 0,
+  "doc_title_rong": 0,
+  "doc_ngay_tuong_lai": 0,
+  "doc_ngay_truoc_2000": 0,
+  "place_toa_do_ngoai_lam_dong": 0,
+  "place_gia_min_lon_hon_max": 0,
+  "place_ten_rong": 0,
+  "mention_doc_khong_ton_tai": 0,
+  "mention_place_khong_ton_tai": 0,
+  "mention_thieu_evidence": 0,
+  "doc_place_id_mo_coi": 0,
+  "doc_chua_enrich": 0,
+  "gio_mo_cua_sai_dinh_dang": 0,
+  "pydantic_contract_errors": 0
+ },
+ "failed": {},
+ "passed": true
+}
